@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title>Departamentos</title></head>
+<body>
+  <h1>Departamentos</h1>
+  <a th:href="@{/departamentos/novo}">Novo departamento</a>
+  <ul>
+    <li th:each="d : ${departamentos}" th:text="${d.nome}"></li>
+  </ul>
+</body>
+</html>

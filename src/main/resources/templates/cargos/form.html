@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title>Form Cargo</title></head>
+<body>
+  <h1>Cadastro Cargo</h1>
+  <form th:action="@{/cargos/salvar}" th:object="${cargo}" method="post">
+    <div><label>Nome: <input type="text" th:field="*{nome}"/></label></div>
+    <div><label>Descrição: <textarea th:field="*{descricao}"></textarea></label></div>
+    <div><button type="submit">Salvar</button></div>
+  </form>
+</body>
+</html>

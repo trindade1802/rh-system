@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Funcionários</title>
+  <link rel="stylesheet" href="/css/main.css"/>
+</head>
+<body>
+  <h1>Funcionários</h1>
+  <a th:href="@{/funcionarios/novo}">Novo funcionário</a>
+  <table>
+    <thead><tr><th>Nome</th><th>Email</th><th>Cargo</th><th>Depto</th><th>Chefe</th><th>Ações</th></tr></thead>
+    <tbody>
+      <tr th:each="f : ${funcionariosPage.content}">
+        <td th:text="${f.nome}">Nome</td>
+        <td th:text="${f.email}">email</td>
+        <td th:text="${f.cargo != null ? f.cargo.nome : ''}">cargo</td>
+        <td th:text="${f.departamento != null ? f.departamento.nome : ''}">dept</td>
+        <td th:text="${f.chefe != null ? f.chefe.nome : ''}">chefe</td>
+        <td>
+          <a th:href="@{|/funcionarios/${f.id}/editar|}">Editar</a>
+          <form th:action="@{|/funcionarios/${f.id}/excluir|}" method="post" style="display:inline">
+            <button type="submit" onclick="return confirm('Confirma?')">Excluir</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

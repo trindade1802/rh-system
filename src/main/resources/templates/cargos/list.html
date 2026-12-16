@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title>Cargos</title></head>
+<body>
+  <h1>Cargos</h1>
+  <a th:href="@{/cargos/novo}">Novo cargo</a>
+  <ul>
+    <li th:each="c : ${cargos}" th:text="${c.nome}"></li>
+  </ul>
+</body>
+</html>
